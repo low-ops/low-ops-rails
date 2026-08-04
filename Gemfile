@@ -7,6 +7,12 @@ gem "pg", "~> 1.6"
 gem "bootsnap", require: false
 gem "dotenv-rails"
 gem "aws-sdk-s3", "~> 1.205"
+gem "rack-cors"
+gem "prometheus-client"
+gem "webrick"
+gem "opentelemetry-sdk"
+gem "opentelemetry-exporter-otlp"
+gem "opentelemetry-instrumentation-all"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 group :development do

@@ -8,9 +8,11 @@ Rails.application.configure do
   config.public_file_server.headers = { "cache-control" => "public, max-age=#{1.year.to_i}" }
 
   config.log_tags = [ :request_id ]
-  config.logger = ActiveSupport::TaggedLogging.logger($stdout)
+  logger = ActiveSupport::Logger.new($stdout)
+  logger.formatter = LowOps::JsonLogFormatter.new
+  config.logger = ActiveSupport::TaggedLogging.new(logger)
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
-  config.silence_healthcheck_path = "/health"
+  config.silence_healthcheck_path = "/ready"
   config.active_support.report_deprecations = false
   config.i18n.fallbacks = true
   config.active_record.dump_schema_after_migration = false

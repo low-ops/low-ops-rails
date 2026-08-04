@@ -19,4 +19,9 @@ Rails.application.configure do
   config.active_record.verbose_query_logs = true
   config.action_controller.raise_on_missing_callback_actions = true
   config.hosts.clear
+
+  logger = ActiveSupport::Logger.new($stdout)
+  logger.formatter = LowOps::JsonLogFormatter.new
+  config.logger = ActiveSupport::TaggedLogging.new(logger)
+  config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "debug")
 end

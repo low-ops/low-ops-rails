@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   get "healthz", to: "health#show"
   get "ready", to: "health#show"
   get "up", to: "health#show"
+  get "openapi.yaml", to: "openapi#show"
 
   root "pages#home"
   get "users/:user_id", to: "pages#detail", as: :user_page

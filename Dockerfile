@@ -26,13 +26,14 @@ RUN chmod +x /app/entrypoint.sh \
 
 ENV RAILS_ENV=production \
     PORT=8000 \
+    METRICS_PORT=8001 \
     DEBUG=true \
     SECRET_KEY_BASE=rails-insecure-change-me
 
-EXPOSE 8000
+EXPOSE 8000 8001
 
 HEALTHCHECK --interval=10s --timeout=3s --start-period=120s --retries=3 \
-  CMD curl -fsS http://127.0.0.1:8000/health || exit 1
+  CMD curl -fsS http://127.0.0.1:8000/ready || exit 1
 
 ENTRYPOINT ["./entrypoint.sh"]
 CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]

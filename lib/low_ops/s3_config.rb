@@ -92,7 +92,7 @@ module LowOps
         prefix: parts[:prefix],
         endpoint: endpoint,
         region: resolve_region(endpoint),
-        force_path_style: !endpoint.include?("amazonaws.com"),
+        force_path_style: true,
         perform_delete: Env.boolean(ENV["S3_PERFORM_DELETE"]),
         service_name: service_name
       }

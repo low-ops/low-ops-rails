@@ -11,6 +11,7 @@ module Api
       return if performed?
 
       user = Users::Store.create(data)
+      LowOps::Metrics::USERS_CREATED_TOTAL.increment
       render json: user, status: :created
     rescue StandardError => e
       render json: { detail: e.message }, status: :internal_server_error
