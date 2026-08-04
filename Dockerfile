@@ -6,7 +6,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY Gemfile Gemfile.lock ./
-RUN bundle config set --local without 'development:test' \
+RUN bundle config set --local without 'development' \
     && bundle install --jobs 4 --retry 3
 
 COPY . .
