@@ -21,7 +21,7 @@ bin/rails server
 docker compose up --build
 ```
 
-- App health `GET /ready`
-- Metrics Prometheus `/metrics`
+- App: `PORT` (default `8000`), health `GET /ready`
+- Metrics: `METRICS_PORT` (default `8001`) Prometheus `/metrics`
 - OpenAPI: `/openapi.yaml`
 - Compose includes PostgreSQL and MinIO
